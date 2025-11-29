@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: uptime-watch
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/uptimewatch
+    username: uptimeuser
+    password: uptimeuser
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+  redis:
+    host: localhost
+    port: 6379
+
+logging:
+  level:
+    root: INFO
+    com.uptimewatch: DEBUG
+
+redis:
+  host: localhost
+  port: 6379
+
+
+app:
+  jwt:
+    secret: "Z7kPq9RmT3sV8xN1gF4dJ6uC2yL0bH5rA9eQ3wS6tU8pM1nB2"
+    expiration: 86400000
+  scheduler:
+    fixed-rate-ms: 30000
+  whatsapp:
+    provider: twilio
+    sandbox:
+      enabled: true
+      from: "whatsapp:+14155238886"
+      to: "whatsapp:+91XXXXXXXXXX"
+
+twilio:
+  account-sid: "<YOUR_SID>"
+  auth-token: "<YOUR_AUTH_TOKEN>"
+  whatsapp-from: "whatsapp:+14155238886"
+  whatsapp-to: "whatsapp:+918527770564"
